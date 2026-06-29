@@ -374,7 +374,11 @@ def castStr(s:str):
     if(s.find(".")>0):
         return float(s)
     else:
-        return int(s)
+        try: 
+            val = int(s)
+        except ValueError:
+            return s
+        return val
 
 async def compare_by_row(compopc, r, linenumber):
     tag = strip_underscore(r[0])
