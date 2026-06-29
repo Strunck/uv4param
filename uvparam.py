@@ -298,11 +298,12 @@ async def rowToWrite(kennung, client:Node, r, linenumber):
         msg = f"{r[0]}\n->CSV\t{r[1:]}\nOPC->\t{val.Value}"
         print(msg)
         print(write_result)
+        return msg
 
     except Exception as flumpy:
         msg = f"ERROR failed to write csv #{linenumber}\t{r}REASON: {flumpy.args[0]}\n"
-    finally:
-        return msg
+        return msg    
+
 
 async def opc_write(opcua_server_url, _filename):
     client = Client(url=opcua_server_url)
