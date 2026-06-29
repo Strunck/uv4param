@@ -173,17 +173,23 @@ async def opc_read(_UV4_OPC_UA_Server_Address, _full_filename=""):
 
 # Sammle einzelen Node, _opc_client OPCUA Client, _prefix Prefix für OPCUA Node, _symbol suffix für opcua Node
 async def gatherOne(_opc_client, _prefix, _symbol):
-
-    thing = _opc_client.get_node(_prefix + _symbol)
-    val = await thing.get_value()
-    v_string = [_symbol]
-    if type(val) == list:
-        for v in val:                
-            v_string.append(str(v))
-    else:
-        v_string.append(str(val))
     
-    return v_string
+    nodestr = _prefix + _symbol
+    try: 
+        thing = _opc_client.get_node(nodestr)
+        val = await thing.get_value()
+        v_string = [_symbol]
+        if type(val) == list:
+            for v in val:                
+                v_string.append(str(v))
+        else:
+            v_string.append(str(val))
+        
+        return v_string
+    except Exception as e:
+        print(f"gatherOne {nodestr} ERROR: {e.args[0]}")
+        return ""
+    
 
 # Sammle eine ganze Gruppe von Daten
 async def gather(_opc_client, _gruppen_kennung):
