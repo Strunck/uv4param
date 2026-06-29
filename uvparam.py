@@ -156,7 +156,9 @@ async def opc_read(_UV4_OPC_UA_Server_Address, _full_filename=""):
 
         # einzelen Nodes lesen
         for symbol_name in gvlnodes:
-            csv_inhalt.append(await gatherOne(client, prefix, symbol_name))
+            res = await gatherOne(client, prefix, symbol_name)
+            if len(res) > 0:
+                csv_inhalt.append(res)
         
         # Konfig einlesen für den Dateinamen
         if len(_full_filename) > 0:
