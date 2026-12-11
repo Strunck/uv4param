@@ -1,16 +1,18 @@
 from setuptools import setup
+import os
 
 def get_version_from_file():
     version = "0.0.0"
-    with open("VERSION", "r") as f:
-        version = f.readline()
+    version_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "VERSION")
+    with open(version_file, "r", encoding="utf-8") as f:
+        version = f.readline().strip()
     
     return version
 
 
 setup(
     name='uvparam',
-    version='0.4.0',
+    version=get_version_from_file(),
     description='Sichern und Wiederherstellen von UV4 Parametern',
     author='Sönke Weis',
     author_email='sw@strunck-weis.de',
