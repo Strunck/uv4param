@@ -2,3 +2,8 @@
 Upgrade opcua-asyncio to 1.0.2
 Rewrite of write method
 
+## Version 0.4.0
+Mehr Resilienz durch try Blöcke
+"finally" Warnung -> Bugfix
+Update der Abhängligkeiten
+Python Version 3.14.6

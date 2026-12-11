@@ -1,5 +1,5 @@
-# uv4param
 
+# uv4param
 This is a cli to backup und restore settings from my Codesys PLC.
 
 The connection is done via OPCUA. 
@@ -51,5 +51,4 @@ pyinstaller --onefile .\uvparam.py
 ```
 
 ## DISCLAIMER
-I am new to python and setuptools, pyinstaller and bundeling of python code. So this is all very much experimental and noobie.
-If you are also just starting, please keep in mind, that this code here is from a beginner.
+I am a hobbieist and only occasionaly make use of python and setuptools, pyinstaller and bundeling of python code. So this repo is not at all professional.

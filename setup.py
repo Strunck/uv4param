@@ -10,7 +10,7 @@ def get_version_from_file():
 
 setup(
     name='uvparam',
-    version='0.3.0',
+    version='0.4.0',
     description='Sichern und Wiederherstellen von UV4 Parametern',
     author='Sönke Weis',
     author_email='sw@strunck-weis.de',
