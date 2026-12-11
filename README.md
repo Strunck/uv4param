@@ -18,16 +18,37 @@ Download the exe file from this repo `dist` folder
 `uvparam.exe write HOSTNAME -f parmameter.csv` to write the CSV line back to the PLC.
 
 ## DEVELOP
-### Python 3.11
+### Python Version Min
 The write method uses the new Taskgroups. So Python 3.11 is requiered!
+Since Version 0.0.4 Python Version ist 3.14
+
 ##### 1.
+Get the correct python Version
+```
+Fedora
+sudo dnf install python3.14
+```
+
 Get the repository. Change in the project root directory. Make a virtual enviroment.
 ```
 Create Virtual Enviroment in hidden subfolder ".venv"
+Ensure you have 
+
+python --version 
+3.14
+
 python -m venv .venv
+
+Fedora or most Linux Distr:
+ls /usr/bin/python3.*
+/usr/bin/python3.14 -m venv .venv
+
 
 On Windows, aktivate like so:
 .\.venv\Scripts\Activate.ps1
+
+Linux:
+source .venv/bin/activate
 
 ```
 
