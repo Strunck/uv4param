@@ -12,3 +12,5 @@ Python Version 3.14.6
 - Aufruf mit --version gibt die Versionsnummer raus
 - Parameter für Wärmrückgewinnung hinzugefügt
 
+## Version 0.5.1
+- --version Aufruf funktioniert auf Windows 

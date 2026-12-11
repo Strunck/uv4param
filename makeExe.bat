@@ -1,1 +1,1 @@
-pyinstaller --onefile --console .\uvparam.py
+pyinstaller --onefile --add-data "VERSION;." --console .\uvparam.py

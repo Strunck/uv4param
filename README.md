@@ -68,7 +68,7 @@ pip install pyinstaller
 ##### 3.
 make the exe file
 ```
-pyinstaller --onefile .\uvparam.py
+pyinstaller --onefile --add-data "VERSION;." .\uvparam.py
 ```
 
 ## DISCLAIMER

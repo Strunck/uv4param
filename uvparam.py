@@ -14,13 +14,23 @@ from aiocsv import AsyncReader
 
 
 def get_version():
-    base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
-    version_file = os.path.join(base_dir, "VERSION")
-    try:
-        with open(version_file, "r", encoding="utf-8") as f:
-            return f.readline().strip() or "0.0.0"
-    except OSError:
-        return "0.0.0"
+    search_paths = [
+        getattr(sys, "_MEIPASS", ""),
+        os.path.dirname(os.path.abspath(__file__)),
+        os.path.dirname(os.path.abspath(sys.executable)),
+    ]
+    for base_dir in search_paths:
+        if not base_dir:
+            continue
+        version_file = os.path.join(base_dir, "VERSION")
+        try:
+            with open(version_file, "r", encoding="utf-8") as f:
+                version = f.readline().strip()
+                if version:
+                    return version
+        except OSError:
+            pass
+    return "0.0.0"
 
 
 __version__ = get_version()
