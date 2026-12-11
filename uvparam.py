@@ -1,6 +1,7 @@
 import click
 import asyncio
 import os.path
+import sys
 import logging
 from sys import getsizeof
 from datetime import datetime
@@ -10,6 +11,19 @@ from asyncua import Client, Node, ua
 from asyncua.common.ua_utils import string_to_val
 import aiofiles 
 from aiocsv import AsyncReader
+
+
+def get_version():
+    base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    version_file = os.path.join(base_dir, "VERSION")
+    try:
+        with open(version_file, "r", encoding="utf-8") as f:
+            return f.readline().strip() or "0.0.0"
+    except OSError:
+        return "0.0.0"
+
+
+__version__ = get_version()
 
 
 """ 
@@ -125,16 +139,39 @@ gvlnodes = [
     "GVL.garw_Monat",
     "GVL.garw_Jahr",
     "GVL.gw_E_Menge",
-    "GVL.gw_Sollentfeuchtung"
+    "GVL.gw_Sollentfeuchtung",
+    "GTP.WARG.Temp_TankObenAbgl",
+    "GTP.WARG.Temp_TankUntenAbgl",	
+    "GTP.WARG.Temp_VorlaufAbgl",
+    "GTP.WARG.Temp_RuecklaufAbgl",
+    "GTP.WARG.SollTemp_Tank",
+    "GTP.WARG.SollHyst_Tank",	
+    "GTP.WARG.Pumpe_TankRaum_H0A",
+    "GTP.WARG.Pumpe_TankKWS_H0A",
+    "GTP.WARG.Misch_Wirksinn",	
+    "GTP.WARG.Misch_Hand",		
+    "GTP.WARG.Misch_HandPos",
+    "GTP.WARG.Misch_Soll",		
+    "GTP.WARG.Misch_KP",		
+    "GTP.WARG.Misch_TN",		
+    "GTP.WARG.Misch_TV",
+    "GTP.WARG.Druck_Vorlauf_4mA",
+    "GTP.WARG.Druck_Vorlauf_20mA",
+    "GTP.WARG.Druck_Vorlauf_Min",
+    "GTP.WARG.Druck_Vorlauf_Max",
+    "GTP.WARG.Druck_Ruecklauf_4mA",
+    "GTP.WARG.Druck_Ruecklauf_20mA",
+    "GTP.WARG.Druck_Ruecklauf_Min",
+    "GTP.WARG.Druck_Ruecklauf_Max",
 ]
 
 
 
 @click.group()
+@click.version_option(version=__version__)
 def cli():
     """Command line Interface um UV4 auszulesen und Parameter zurück zu sichern"""
     pass
-
 
 #### READ ####
 
