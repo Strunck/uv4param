@@ -7,3 +7,8 @@ Mehr Resilienz durch try Blöcke
 "finally" Warnung -> Bugfix
 Update der Abhängligkeiten
 Python Version 3.14.6
+
+## Version 0.5.0
+- Aufruf mit --version gibt die Versionsnummer raus
+- Parameter für Wärmrückgewinnung hinzugefügt
+
